@@ -1,0 +1,32 @@
+name: Release media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-media.yml'
+      - 'scripts/**'
+permissions:
+  contents: read
+concurrency:
+  group: release-media
+  cancel-in-progress: false
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/capture_demo.py
+      - run: ffmpeg -hide_banner -loglevel error -y -i /tmp/SideEffectLens-demo.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/SideEffectLens-demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demonstration
+          path: |
+            docs/screenshot.png
+            /tmp/SideEffectLens-demo.mp4
