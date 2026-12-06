@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: python -m playwright install --with-deps chromium
       - run: python scripts/capture_demo.py
       - run: ffmpeg -hide_banner -loglevel error -y -i /tmp/SideEffectLens-demo.webm -c:v libx264 -pix_fmt yuv420p -movflags +faststart /tmp/SideEffectLens-demo.mp4
