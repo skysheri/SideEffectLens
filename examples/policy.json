@@ -1,0 +1,7 @@
+{
+  "default": "deny",
+  "rules": [
+    {"action": "allow", "path": "result.txt", "effects": ["created"]},
+    {"action": "deny", "path": "input.txt", "effects": ["modified", "deleted"]}
+  ]
+}

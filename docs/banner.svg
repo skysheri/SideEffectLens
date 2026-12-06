@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="260" viewBox="0 0 1000 260" role="img" aria-label="SideEffectLens">
+  <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#111c25"/><stop offset="1" stop-color="#142e30"/></linearGradient></defs>
+  <rect width="1000" height="260" rx="24" fill="url(#g)"/>
+  <g stroke="#68dfbd" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="64" y="54" width="113" height="145" rx="19"/><path d="M84 94h70M84 125h70M84 156h40"/><circle cx="165" cy="166" r="38" fill="#111c25"/><path d="M193 194l27 27"/></g>
+  <text x="259" y="110" fill="#68dfbd" font-family="monospace" font-size="20" letter-spacing="4">WORKSPACE / EFFECTS</text>
+  <text x="255" y="164" fill="#f3f8fa" font-family="system-ui,sans-serif" font-weight="700" font-size="58">SideEffectLens</text>
+  <text x="258" y="204" fill="#acc7ce" font-family="system-ui,sans-serif" font-size="22">Observe. Compare. Verify.</text>
+  <g fill="#68dfbd"><circle cx="897" cy="63" r="5"/><circle cx="925" cy="63" r="5" opacity=".5"/><circle cx="953" cy="63" r="5" opacity=".25"/></g>
+</svg>

@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';"><title>SideEffectLens report</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#10161c;color:#dbe8ed}*{box-sizing:border-box}body{margin:0 auto;max-width:1160px;padding:32px 22px}header{border-bottom:1px solid #33424d;padding-bottom:24px}h1{font-size:clamp(26px,4vw,44px);margin:8px 0;letter-spacing:-.04em}.brand{color:#65dfbd;font-weight:700;letter-spacing:.12em}p{color:#a4b9c4}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:25px 0}button,input{font:inherit;color:inherit;background:#17232d;border:1px solid #37505e;border-radius:9px;padding:12px}button{cursor:pointer}button:hover,button:focus-visible,input:focus-visible{border-color:#65dfbd;outline:2px solid #65dfbd}.metric{display:grid;text-align:left;gap:8px}.metric strong{font-size:32px}.metric[aria-pressed=true]{border-color:#65dfbd;background:#22443e}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}input{flex:1;min-width:160px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:12px;border-bottom:1px solid #33424d;vertical-align:top}td code{overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.pill{display:inline-block;padding:4px 8px;border-radius:6px;background:#263743}.created,.new{color:#65dfbd}.modified,.changed{color:#f6c36a}.deleted,.missing{color:#ffaaa4}.same{color:#a8bbc6}summary{cursor:pointer;color:#65dfbd}footer{margin:30px 0;color:#a4b9c4;font-size:12px}
+</style></head><body><header><div class="brand">SIDE EFFECT LENS / LOCAL REPORT</div><h1>Release comparison</h1><p>Changes detected · exits 0 → 0</p></header><section class="metrics" aria-label="Filter by category"><button class="metric" data-kind="new"><span>New</span><strong>1</strong></button><button class="metric" data-kind="missing"><span>Missing</span><strong>0</strong></button><button class="metric" data-kind="changed"><span>Changed</span><strong>0</strong></button><button class="metric" data-kind="same"><span>Same</span><strong>1</strong></button></section><div class="toolbar"><input id="search" aria-label="Search paths" placeholder="Filter workspace paths…"><button id="reset">Show all</button><span id="count" aria-live="polite"></span></div><div class="table"><table><thead><tr><th>Effect</th><th>Relative path</th><th>Evidence</th></tr></thead><tbody><tr data-kind="new"><td><span class="pill new">new</span></td><td><code>input.txt</code></td><td><details><summary>Details</summary><pre>{
+  &quot;baseline&quot;: null,
+  &quot;candidate&quot;: {
+    &quot;path&quot;: &quot;input.txt&quot;,
+    &quot;effect&quot;: &quot;modified&quot;,
+    &quot;before&quot;: {
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;size&quot;: 12
+    },
+    &quot;after&quot;: {
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;size&quot;: 10
+    }
+  }
+}</pre></details></td></tr><tr data-kind="same"><td><span class="pill same">same</span></td><td><code>result.txt</code></td><td><details><summary>Details</summary><pre>{
+  &quot;baseline&quot;: {
+    &quot;path&quot;: &quot;result.txt&quot;,
+    &quot;effect&quot;: &quot;created&quot;,
+    &quot;before&quot;: null,
+    &quot;after&quot;: {
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;size&quot;: 2
+    }
+  },
+  &quot;candidate&quot;: {
+    &quot;path&quot;: &quot;result.txt&quot;,
+    &quot;effect&quot;: &quot;created&quot;,
+    &quot;before&quot;: null,
+    &quot;after&quot;: {
+      &quot;kind&quot;: &quot;file&quot;,
+      &quot;size&quot;: 2
+    }
+  }
+}</pre></details></td></tr></tbody></table></div><footer>Generated locally. Hashes and relative paths may still be sensitive; review before sharing. This report describes final workspace state, not all runtime activity.</footer>
+<script>
+const search=document.querySelector('#search'), buttons=[...document.querySelectorAll('.metric')], rows=[...document.querySelectorAll('tbody tr')];let kind='';
+function filter(){let n=0;for(const r of rows){r.hidden=!!((kind&&r.dataset.kind!==kind)||!r.cells[1].textContent.toLowerCase().includes(search.value.toLowerCase()));if(!r.hidden)n++;}document.querySelector('#count').textContent=n+' / '+rows.length+' paths';for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.kind===kind));}
+for(const b of buttons)b.addEventListener('click',()=>{kind=kind===b.dataset.kind?'':b.dataset.kind;filter();});search.addEventListener('input',filter);document.querySelector('#reset').addEventListener('click',()=>{kind='';search.value='';filter();});filter();
+</script></body></html>
