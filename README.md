@@ -119,3 +119,9 @@ Unit tests exercise snapshots, policies, comparisons, CLI behavior, report escap
 See [architecture](docs/ARCHITECTURE.md), [security](SECURITY.md), and [contribution guidelines](CONTRIBUTING.md).
 
 MIT © 2026 skysheri.
+
+## Screenshot and demo
+
+![SideEffectLens in action](docs/screenshot.png)
+
+[Watch the short demo (MP4)](docs/demo.mp4). The recording uses synthetic example data.
