@@ -1,0 +1,21 @@
+name: SideEffectLens
+description: Compare two existing SideEffectLens JSON run reports and fail on regression.
+branding:
+  icon: eye
+  color: blue
+inputs:
+  baseline:
+    description: Workspace-relative baseline JSON report
+    required: true
+  candidate:
+    description: Workspace-relative candidate JSON report
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Run SideEffectLens check
+      shell: bash
+      env:
+        INPUT_BASELINE: ${{ inputs.baseline }}
+        INPUT_CANDIDATE: ${{ inputs.candidate }}
+      run: bash "$GITHUB_ACTION_PATH/scripts/action-check.sh"

@@ -125,3 +125,30 @@ MIT © 2026 skysheri.
 ![SideEffectLens in action](docs/screenshot.png)
 
 [Watch the short demo (MP4)](docs/demo.mp4). The recording uses synthetic example data.
+
+## GitHub Action
+
+Compare two existing run reports produced from identical fixtures. Requires Python 3.10+ on an Ubuntu runner; this action does not run Docker or execute the commands described in reports. The action prints only a generic outcome, not filenames, source comments, scan matches, or report contents. No uploads, credentials, or repository write access are needed. For details, run the CLI locally. The desktop/extension and CLI versions are unchanged; the Action is introduced in the v1.1.0 repository release.
+
+```yaml
+name: SideEffectLens check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: skysheri/SideEffectLens@v1.1.0
+        with:
+          baseline: reports/baseline.json
+          candidate: reports/candidate.json
+```
+
+Adjust the workspace-relative paths to your repository. Pin to a reviewed commit SHA for production CI. Exit status 0 passes, 1 flags a finding or regression, and 2 indicates invalid inputs or a scan error.
